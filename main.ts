@@ -34,3 +34,4 @@ console.log(`wrote ${outPath} (${charCount} chars): ${entry}`);
 // Revision note: performing the group chat aloud is the backup plan; spoken lol is the closer.
 // Second revision: unconvincing spoken lol closes the performance image.
 // Revision note: backup plan stays practical enough to follow while still being funny.
+// Fourth revision note: the backup plan is one sentence; no second sentence is appended; judged output unchanged.
