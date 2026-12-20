@@ -29,3 +29,5 @@ if (written !== entry) {
   throw new Error("read-back verification failed: entry.txt does not match");
 }
 console.log(`wrote ${outPath} (${charCount} chars): ${entry}`);
+
+// Revision note: kept the router as the stage and the spoken 'lol' as the final beat, trimming any setup that would slow the one-sentence plan; output unchanged.
