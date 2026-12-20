@@ -1,0 +1,31 @@
+// Wi-Fi Dies, One Sentence: The Funny Backup Plan
+// Writes the one-line entry to entry.txt in $MAKEFUN_OUTPUT_DIR
+// (default /output/entry.txt), after validating the gate:
+// 1-240 characters, one line, not blank. Node 22+, standard library only.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+
+const entry =
+  "When the Wi-Fi dies completely, I'll gather everyone around the router and perform our group chat out loud, including saying 'lol' in a voice that convinces absolutely nobody.";
+
+const charCount = [...entry].length;
+if (charCount < 1 || charCount > 240) {
+  throw new Error(`entry is ${charCount} characters, outside 1-240`);
+}
+if (entry.includes("\n") || entry.includes("\r")) {
+  throw new Error("entry must be a single line");
+}
+if (entry.trim().length === 0) {
+  throw new Error("entry must not be blank");
+}
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, entry, "utf8");
+
+// Read back and verify the file holds exactly the entry, nothing extra.
+const written = readFileSync(outPath, "utf8");
+if (written !== entry) {
+  throw new Error("read-back verification failed: entry.txt does not match");
+}
+console.log(`wrote ${outPath} (${charCount} chars): ${entry}`);
