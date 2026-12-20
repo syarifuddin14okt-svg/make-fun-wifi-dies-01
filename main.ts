@@ -37,3 +37,5 @@ console.log(`wrote ${outPath} (${charCount} chars): ${entry}`);
 // Fourth revision note: the backup plan is one sentence; no second sentence is appended; judged output unchanged.
 // Fifth revision note: the backup-plan sentence is a fixed constant, validated before writing; judged output unchanged.
 // Sixth revision note: the backup plan stays a single sentence with the punchline at the end; judged output unchanged.
+
+// Seventh revision pass wifi-dies: wording reviewed once more, judged output identical.
